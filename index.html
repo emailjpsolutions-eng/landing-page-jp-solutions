@@ -78,7 +78,7 @@
     --font-d:"Space Grotesk",system-ui,sans-serif; --font-b:"Inter",system-ui,sans-serif;
   }
   @media (prefers-color-scheme: dark){
-    :root{ --bg:#14101F; --surface:#1E1830; --surface-2:#271E3E; --ink:#F2EEE6; --ink-soft:#C6BED8; --line:#372C52; --purple:#8B6FC7; }
+    :root{ --bg:#14101F; --surface:#1E1830; --surface-2:#271E3E; --ink:#F2EEE6; --ink-soft:#C6BED8; --line:#372C52; --purple:#7556BB; --blue:#6FB1F0; }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -96,13 +96,14 @@
   nav{position:fixed;inset:0 0 auto 0;z-index:50;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
   .brand{font-family:var(--font-d);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none}
-  .brand span{color:var(--blue)}
+  .brand span{color:#0078D7}
   .nav-links{display:flex;gap:26px;align-items:center}
   .nav-links a{color:var(--ink-soft);text-decoration:none;font-size:.95rem;font-weight:500;padding:8px 2px}
   .nav-links a:hover{color:var(--ink)}
   @media (max-width:760px){ .nav-links a:not(.btn){display:none} }
-  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;font-size:1rem;font-family:var(--font-b)}
-  .btn:hover{background:var(--blue-dark)}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--blue-dark);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;font-size:1rem;font-family:var(--font-b)}
+  .btn:hover{background:#004C87}
+  .nav-links a.btn,.nav-links a.btn:hover{color:#fff}
   .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
   .btn.ghost:hover{border-color:var(--purple)}
   .btn.small{padding:9px 18px;font-size:.93rem}
@@ -113,6 +114,10 @@
   @media (max-width:900px){ .hero-grid{grid-template-columns:1fr} .hero{padding-top:104px} }
   .pill{display:inline-block;background:var(--purple);color:#fff;font-size:.82rem;font-weight:600;padding:7px 14px;border-radius:999px;letter-spacing:.02em}
   @media (prefers-color-scheme: dark){ .pill{background:#4A2B73} }
+  @media (prefers-color-scheme: dark){
+    a,.hero h1 em,.kicker,.step .num,.who li::before{color:#6FB1F0}
+    summary::after{color:#6FB1F0}
+  }
   .hero h1{font-size:clamp(2.3rem,5.2vw,3.7rem);margin:20px 0 18px}
   .hero h1 em{font-style:normal;color:var(--blue)}
   .hero .lede{font-size:1.13rem;color:var(--ink-soft);max-width:52ch;margin:0 0 28px}
@@ -130,11 +135,11 @@
   .hero .anim.d1{animation-delay:.08s}.hero .anim.d2{animation-delay:.16s}.hero .anim.d3{animation-delay:.24s}
 
   /* FRANJA DE PRUEBA */
-  .strip{background:var(--purple);color:#fff}
+  .strip{background:var(--purple);color:#fff;padding:16px 0}
   @media (prefers-color-scheme: dark){ .strip{background:#241640} }
   .strip-in{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
   @media (max-width:760px){ .strip-in{grid-template-columns:1fr} }
-  .strip .cell{padding:26px 28px;border-left:1px solid rgba(255,255,255,.18)}
+  .strip .cell{padding:40px 28px;border-left:1px solid rgba(255,255,255,.18)}
   .strip .cell:first-child{border-left:0}
   @media (max-width:760px){ .strip .cell{border-left:0;border-top:1px solid rgba(255,255,255,.18)} .strip .cell:first-child{border-top:0} }
   .strip b{font-family:var(--font-d);font-size:1.35rem;display:block}
@@ -182,10 +187,10 @@
   .mock .skl.b{width:38%;background:var(--line)}
   .mock.generic .skl.t{background:#C9C2D6}
   .mock.jp .skl.t{background:var(--purple);width:82%}
-  .mock.jp .skl.b{background:var(--blue);height:34px;border-radius:999px;width:52%}
+  .mock.jp .skl.b{background:var(--blue-dark);height:34px;border-radius:999px;width:52%}
   .mock .real-h{font-family:var(--font-d);font-size:1.05rem;margin:0 0 8px}
   .mock .real-p{font-size:.9rem;color:var(--ink-soft);margin:0 0 14px}
-  .mock .real-btn{display:inline-block;background:var(--blue);color:#fff;font-weight:600;font-size:.88rem;padding:9px 16px;border-radius:999px}
+  .mock .real-btn{display:inline-block;background:var(--blue-dark);color:#fff;font-weight:600;font-size:.88rem;padding:9px 16px;border-radius:999px}
   .cmp-list{list-style:none;margin:0;padding:0}
   .cmp-list li{padding:11px 0 11px 30px;position:relative;border-bottom:1px solid var(--line);font-size:.97rem}
   .cmp-list li:last-child{border-bottom:0}
@@ -214,7 +219,7 @@
   .layer.seo{background:var(--purple)}
   .layer.geo{background:#173F35}
   .layer.aeo{background:#7A3B12}
-  .layer .big{font-family:var(--font-d);font-size:.85rem;font-weight:700;letter-spacing:.14em;opacity:.75;display:block;margin-bottom:14px}
+  .layer .big{font-family:var(--font-d);font-size:.85rem;font-weight:700;letter-spacing:.14em;display:block;margin-bottom:14px}
 
   /* PARA QUIÉN */
   .who{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
@@ -277,9 +282,10 @@
   .foot a{color:var(--ink-soft);text-decoration:none}
   .foot a:hover{color:var(--ink)}
   .credits{margin-top:26px;font-size:.82rem;color:var(--ink-soft)}
-  .credits summary{font-family:var(--font-b);font-weight:500;font-size:.82rem;padding:6px 0;justify-content:flex-start}
+  .credits summary{font-family:var(--font-b);font-weight:500;font-size:.82rem;padding:14px 16px;justify-content:flex-start}
   .credits summary::after{content:""}
   details.credits{border:0;background:transparent}
+  details.credits p{padding-left:16px;padding-right:16px}
   @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
   .reveal.on{animation:fadeUp .6s ease both}
 </style>
@@ -627,7 +633,7 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="#inicio" style="font-size:1.1rem">JP<span style="color:var(--blue)">·</span>Solutions</a>
+        <a class="brand" href="#inicio" style="font-size:1.1rem">JP<span style="color:#0078D7">·</span>Solutions</a>
         <p style="color:var(--ink-soft);font-size:.92rem;margin:8px 0 0;max-width:38ch">Soluciones TI con enfoque en resultados. Automatización e inteligencia artificial para pymes de LATAM y España.</p>
       </div>
       <div style="display:flex;gap:34px;flex-wrap:wrap">
