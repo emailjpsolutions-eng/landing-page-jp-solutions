@@ -234,7 +234,8 @@
   form{display:flex;flex-direction:column;gap:12px}
   form label{font-size:.9rem;font-weight:600}
   form input,form select,form textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-family:var(--font-b);font-size:1rem}
-  form select option{color:#1E1830}
+  form select option{background-color:#FFFFFF;color:#1E1830}
+  form select option:checked{background-color:#0078D7;color:#FFFFFF}
   form ::placeholder{color:rgba(255,255,255,.55)}
   form .btn{background:var(--gold);color:#2A1445;font-size:1.02rem;justify-content:center;padding:14px}
   form .btn:hover{background:#D9A233}
@@ -589,9 +590,9 @@
           <div>
             <label for="f-archivos">Anexos: logos, fotos o documentos (opcional)</label>
             <label class="attach-btn" for="f-archivos">＋ Adjuntar archivos</label>
-            <input id="f-archivos" class="attach-input" type="file" multiple accept="image/*,.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+            <input id="f-archivos" class="attach-input" type="file" multiple accept="image/*,.jfif,.jpe,.pjp,.heic,.heif,.avif,.tif,.tiff,.ico,.cur,.jp2,.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
             <ul class="files-list" id="files-list"></ul>
-            <span class="form-note" style="display:block;margin-top:8px">Hasta 5 archivos, 5 MB cada uno y 10 MB en total. Imágenes, PDF o Word.</span>
+            <span class="form-note" style="display:block;margin-top:8px">Hasta 5 archivos, 5 MB cada uno y 10 MB en total. Imágenes en cualquier formato (JPG, PNG, JFIF, HEIC, WebP, AVIF…), PDF o Word.</span>
           </div>
           <div class="hp" aria-hidden="true">
             <label for="f-website">Sitio web</label>
@@ -671,7 +672,7 @@
     codigo_incorrecto:'El código no coincide. Revisa tu correo e inténtalo de nuevo.',
     codigo_vencido:'El código venció (dura 10 minutos). Pide uno nuevo con el botón de reenviar.',
     intentos_agotados:'Agotaste los intentos con este código. Pide uno nuevo con el botón de reenviar.',
-    archivo_invalido:'Uno de los archivos no es válido. Solo aceptamos imágenes, PDF o documentos de Word.',
+    archivo_invalido:'Uno de los archivos no es válido. Solo aceptamos imágenes en cualquier formato, PDF o documentos de Word.',
     archivo_muy_grande:'Uno de los archivos pesa demasiado. Cada archivo puede pesar hasta 5 MB y el total hasta 10 MB.',
     demasiados_archivos:'Puedes adjuntar hasta 5 archivos. Quita alguno para continuar.',
     no_verificado:'Tu verificación venció. Vuelve a empezar para recibir un código nuevo.',
@@ -772,7 +773,7 @@
   // Volver al paso 1 para cambiar el correo
   $('btn-back1').addEventListener('click',function(){ showStep(1); });
 
-  // Anexos del paso 3: hasta 5 archivos, 5 MB cada uno, 10 MB en total; imágenes, PDF o Word.
+  // Anexos del paso 3: hasta 5 archivos, 5 MB cada uno, 10 MB en total; imágenes en cualquier formato, PDF o Word.
   var MAX_FILES=5, MAX_FILE=5*1024*1024, MAX_TOTAL=10*1024*1024;
   var anexos=[];
   var inputArchivos=$('f-archivos'), listaArchivos=$('files-list');
@@ -782,11 +783,28 @@
     return (n/(1024*1024)).toFixed(1).replace('.',',')+' MB';
   }
   function esArchivoValido(f){
+    // Cualquier formato de imagen: por tipo MIME o, si el sistema no lo
+    // reporta (pasa con .jfif o .heic en Windows), por la extensión.
     if(f.type.indexOf('image/')===0) return true;
     if(f.type==='application/pdf') return true;
     if(f.type==='application/msword') return true;
     if(f.type==='application/vnd.openxmlformats-officedocument.wordprocessingml.document') return true;
-    return /\.(png|jpe?g|gif|webp|svg|bmp|pdf|docx?)$/i.test(f.name);
+    return /\.(png|jpe?g|jfif|pjp|gif|webp|avif|svg|bmp|ico|cur|tiff?|heic|heif|jp2|pdf|docx?)$/i.test(f.name);
+  }
+  // Al enviar, los formatos de imagen poco comunes se normalizan para que el
+  // servidor los reconozca: el .jfif es en realidad un JPEG y viaja como .jpg
+  // con su tipo correcto; al resto solo se le completa el tipo MIME si falta.
+  var IMG_TIPOS={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',jfif:'image/jpeg',pjp:'image/jpeg',gif:'image/gif',webp:'image/webp',avif:'image/avif',svg:'image/svg+xml',bmp:'image/bmp',ico:'image/x-icon',cur:'image/x-icon',tif:'image/tiff',tiff:'image/tiff',heic:'image/heic',heif:'image/heif',jp2:'image/jp2'};
+  function archivoParaEnviar(f){
+    var m=/\.([a-z0-9]+)$/i.exec(f.name);
+    var ext=m?m[1].toLowerCase():'';
+    var tipo=IMG_TIPOS[ext];
+    if(!tipo) return f;
+    var nombre=f.name;
+    if(ext==='jfif'||ext==='pjp') nombre=f.name.replace(/\.[^.]+$/,'.jpg');
+    if(f.type===tipo && nombre===f.name) return f;
+    try{ return new File([f],nombre,{type:tipo,lastModified:f.lastModified}); }
+    catch(e){ return f; }
   }
   function renderAnexos(){
     listaArchivos.innerHTML='';
@@ -808,7 +826,7 @@
     clearMsg($('msg-step3'));
     for(var i=0;i<nuevos.length;i++){
       var f=nuevos[i];
-      if(!esArchivoValido(f)){ showMsg($('msg-step3'),'“'+f.name+'” no es válido. Solo aceptamos imágenes, PDF o documentos de Word.'); continue; }
+      if(!esArchivoValido(f)){ showMsg($('msg-step3'),'“'+f.name+'” no es válido. Solo aceptamos imágenes en cualquier formato, PDF o documentos de Word.'); continue; }
       if(f.size>MAX_FILE){ showMsg($('msg-step3'),'“'+f.name+'” pesa '+fmtSize(f.size)+'. Cada archivo puede pesar hasta 5 MB.'); continue; }
       if(anexos.length>=MAX_FILES){ showMsg($('msg-step3'),errText('demasiados_archivos')); break; }
       var total=anexos.reduce(function(s,x){return s+x.size;},0)+f.size;
@@ -839,7 +857,7 @@
     fd.append('mensaje',$('f-mensaje').value.trim());
     fd.append('como_entero',$('f-entero').value);
     fd.append('website',$('f-website').value);
-    anexos.forEach(function(f){ fd.append('archivos',f,f.name); });
+    anexos.forEach(function(f){ var a=archivoParaEnviar(f); fd.append('archivos',a,a.name); });
     postForm('/api/submit-form',fd).then(function(res){
       busy(btn,false);
       if(res.ok){
