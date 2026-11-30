@@ -1,0 +1,37 @@
+# JP Solutions — Landing pages profesionales para pymes
+
+> JP Solutions diseña landing pages a medida para negocios que venden servicios y viven del mensaje que llega: una sola promesa, un solo objetivo y textos que convierten visitas en mensajes de WhatsApp. Sin plantillas, sin relleno. Cada página incluye diseño a medida, textos escritos para el negocio, botón de WhatsApp y las tres capas de visibilidad: SEO, GEO y AEO. Nada se publica sin la aprobación del cliente.
+
+## Servicios
+
+- Landing pages a medida: diseño y textos hechos para el negocio, verificada en 4 anchos de pantalla (1440, 1024, 768 y 390 px) antes de entregar.
+- SEO: HTML semántico, títulos y descripciones únicos, imágenes con texto alternativo y velocidad cuidada, para que Google posicione la página.
+- GEO: frases citables de una idea por sección y archivo llms.txt, para que los motores generativos como ChatGPT o Gemini citen el negocio como respuesta.
+- AEO: preguntas frecuentes en el lenguaje del cliente, con respuestas directas en la página y en datos estructurados, para que los asistentes las lean tal cual.
+- Agent Ready: datos estructurados, oferta y contacto en formato que los agentes de IA pueden leer y usar para recomendar el negocio.
+- Automatización e inteligencia artificial para pymes de LATAM y España.
+
+## Proceso
+
+1. Brief: qué vende el negocio, para quién y qué acción debe lograr la página. Sin datos inventados: lo que falta, se pregunta.
+2. Copy y estructura: textos y orden de secciones, con una idea por pantalla y un solo CTA. Se aprueba antes del diseño.
+3. Diseño y construcción: sistema visual propio, fotografía real y el momento interactivo que ayuda a decidir.
+4. Verificación y entrega: revisión en cuatro anchos, datos estructurados válidos y velocidad medida. El cliente recibe el enlace y los archivos listos para su dominio.
+
+## Para quién es
+
+- Comercio electrónico que necesita convertir campañas en pedidos.
+- Inmobiliarias y clínicas que captan por consulta directa.
+- Bufetes y firmas de servicios donde la confianza decide.
+- Cualquier pyme de LATAM o España cansada de parecer una plantilla más.
+
+## Contacto
+
+- Web: https://www.jpsolutions.online
+- Correo: info@jpsolutions.online
+- WhatsApp: https://wa.me/jpsolutions
+- Instagram: https://www.instagram.com/jpsolutions_ai
+
+## Solicitar una landing
+
+El formulario verifica el correo con un código de 6 dígitos (vence en 10 minutos) y después permite completar la solicitud, con anexos opcionales (logos, fotos o documentos; hasta 5 archivos, 5 MB cada uno y 10 MB en total). La solicitud llega al correo de JP Solutions y el cliente recibe una confirmación en su correo verificado. Nada del formulario pasa por WhatsApp.
