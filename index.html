@@ -549,7 +549,7 @@
           <span class="step-tag">Paso 3 de 3 · Tu solicitud</span>
           <div>
             <label for="f-telefono">Teléfono / WhatsApp</label>
-            <input id="f-telefono" name="telefono" type="tel" placeholder="Ej.: +58 412 000 0000" autocomplete="tel" />
+            <input id="f-telefono" name="telefono" type="tel" placeholder="Ej.: +58 412 000 0000" autocomplete="tel" required />
           </div>
           <div>
             <label for="f-empresa">Empresa o negocio</label>
@@ -557,7 +557,7 @@
           </div>
           <div>
             <label for="f-tipo">Tipo de negocio</label>
-            <select id="f-tipo" name="tipo_negocio">
+            <select id="f-tipo" name="tipo_negocio" required>
               <option value="">Selecciona…</option>
               <option>Comercio electrónico</option>
               <option>Inmobiliaria</option>
@@ -569,7 +569,7 @@
           </div>
           <div>
             <label for="f-necesita">¿Qué necesitas?</label>
-            <select id="f-necesita" name="necesita">
+            <select id="f-necesita" name="necesita" required>
               <option value="">Selecciona…</option>
               <option>Una landing page nueva</option>
               <option>Rediseñar mi página actual</option>
@@ -579,21 +579,24 @@
             </select>
           </div>
           <div>
-            <label for="f-objetivo">¿Qué debe lograr tu página?</label>
-            <select id="f-objetivo" name="objetivo">
+            <label for="f-objetivo">¿Qué debe lograr tu página/ ChatBot?</label>
+            <select id="f-objetivo" name="objetivo" required>
+              <option value="">Selecciona…</option>
               <option>Recibir mensajes de WhatsApp</option>
               <option>Agendar citas o llamadas</option>
               <option>Vender un producto o servicio</option>
               <option>Captar datos de clientes potenciales</option>
+              <option>Atención al cliente</option>
             </select>
           </div>
           <div>
-            <label for="f-mensaje">Cuéntanos más (opcional)</label>
-            <textarea id="f-mensaje" name="mensaje" rows="3" placeholder="Qué vendes, a quién, y cualquier detalle que ayude"></textarea>
+            <label for="f-mensaje">Cuéntanos de tu negocio</label>
+            <textarea id="f-mensaje" name="mensaje" rows="3" placeholder="Qué vendes, a quién, y cualquier detalle que ayude" required minlength="1000"></textarea>
+            <span class="form-note" style="display:block;margin-top:8px">Mínimo 1000 caracteres.</span>
           </div>
           <div>
             <label for="f-entero">¿Cómo te enteraste de JP Solutions?</label>
-            <select id="f-entero" name="como_entero">
+            <select id="f-entero" name="como_entero" required>
               <option value="">Selecciona…</option>
               <option>Google</option>
               <option>Instagram</option>
@@ -856,9 +859,29 @@
   f3.addEventListener('submit',function(e){
     e.preventDefault();
     clearMsg($('msg-step3'));
+    var telefono=$('f-telefono').value.trim();
+    if(telefono.length<6){
+      showMsg($('msg-step3'),'Escribe tu teléfono o WhatsApp.'); $('f-telefono').focus(); return;
+    }
     var empresa=$('f-empresa').value.trim();
     if(empresa.length<2){
-      showMsg($('msg-step3'),'Escribe el nombre de tu empresa o negocio.'); return;
+      showMsg($('msg-step3'),'Escribe el nombre de tu empresa o negocio.'); $('f-empresa').focus(); return;
+    }
+    if(!$('f-tipo').value){
+      showMsg($('msg-step3'),'Elige el tipo de negocio.'); $('f-tipo').focus(); return;
+    }
+    if(!$('f-necesita').value){
+      showMsg($('msg-step3'),'Elige qué necesitas.'); $('f-necesita').focus(); return;
+    }
+    if(!$('f-objetivo').value){
+      showMsg($('msg-step3'),'Elige qué debe lograr tu página / ChatBot.'); $('f-objetivo').focus(); return;
+    }
+    var mensaje=$('f-mensaje').value.trim();
+    if(mensaje.length<1000){
+      showMsg($('msg-step3'),'Cuéntanos de tu negocio con un mínimo de 1000 caracteres: llevas '+mensaje.length+'.'); $('f-mensaje').focus(); return;
+    }
+    if(!$('f-entero').value){
+      showMsg($('msg-step3'),'Elige cómo te enteraste de JP Solutions.'); $('f-entero').focus(); return;
     }
     var btn=$('btn-step3'); busy(btn,true,'Enviando tu solicitud…');
     var fd=new FormData();
